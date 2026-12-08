@@ -1,0 +1,15 @@
+/1:questuon
+    1/erreur de connection :SQLSTATE[HY000] [1045] :
+                Access denied for user'root'@'localhost' (using password: YES)
+    2/erreur de connection :SQLSTATE[HY000] [1049]: 
+                Unknown database 'gestionetudiants
+    3/erreur de connection :SQLSTATE[HY000] [2002] :
+                Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+2/Question 
+    Avec la concaténation, le nom O'Brien contient une apostrophe qui ferme la chaîne SQL trop tôt : la requête devient invalide et provoque une erreur de syntaxe.
+    Avec la saisie x'; DELETE FROM etudiants; --, l'apostrophe ferme la valeur; termine l'INSERT, puis DELETE FROM etudiants; s'exécute et supprime tous les étudiants. Le -- met le reste en commentaire. C'est une injection SQL.
+    La requête préparée résout les deux problèmes car la structure SQL est envoyée au serveur séparément des données. Les valeurs liées avec bindValue() sont toujours traitées comme de simples données, jamais comme du code SQL : O'Brien est enregistré correctement et la tentative d'injection est stockée comme un texte ordinaire.   
+Question 3:
+Sans redirection, la page affichée est la réponse à une requête POST. Si l'utilisateur appuie sur F5,
+ le navigateur renvoie le même formulaire, donc l'INSERT s'exécute une deuxième fois : on obtient un doublon (ou une erreur 1062 si le CNE/e-mail est UNIQUE). 
+ Avec le modèle Post/Redirect/Get, après l'insertion le navigateur est redirigé vers liste.php en GET : F5 recharge seulement la liste, sans réinsérer l'étudiant.     
